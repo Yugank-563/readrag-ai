@@ -5,6 +5,7 @@ A Streamlit-based conversational chatbot that uses Retrieval-Augmented Generatio
 ## Features ✨
 
 - **Multiple PDF Upload**: Upload one or more PDF documents simultaneously
+- **Voice & Text Q&A**: Type questions or record voice messages (transcribed via Groq Whisper)
 - **Conversational AI**: Natural language Q&A with chat history
 - **RAG Pipeline**: Combines document retrieval with LLM generation
 - **Clean UI**: Professional interface designed for college students
@@ -13,7 +14,7 @@ A Streamlit-based conversational chatbot that uses Retrieval-Augmented Generatio
 ## Tech Stack 🛠️
 
 - **Frontend**: Streamlit
-- **LLM**: Llama 3.3 70B (via Groq)
+- **LLM**: OpenAI GPT-OSS 120B (via Groq)
 - **Embeddings**: HuggingFace sentence-transformers/all-MiniLM-L6-v2
 - **Vector Store**: FAISS
 - **Framework**: LangChain
@@ -22,11 +23,14 @@ A Streamlit-based conversational chatbot that uses Retrieval-Augmented Generatio
 
 ```
 .
+├── .streamlit/
+│   └── config.toml     # Dark theme & viewer toolbar settings
 ├── app.py              # Streamlit frontend
 ├── rag_backend.py      # LangChain RAG pipeline
 ├── requirements.txt    # Python dependencies
-├── .env               # Environment variables (create this)
-└── README.md          # This file
+├── script.py           # Standalone RAG test script
+├── .env                # Environment variables (create this)
+└── readme.md           # This file
 ```
 
 ## Setup Instructions 🚀
@@ -97,10 +101,10 @@ You can adjust RAG parameters in `rag_backend.py`:
 
 ```python
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
-LLM_MODEL       = "llama-3.3-70b-versatile"
+LLM_MODEL       = "openai/gpt-oss-120b"
 CHUNK_SIZE      = 1000      # Size of text chunks
 CHUNK_OVERLAP   = 200       # Overlap between chunks
-RETRIEVER_K     = 3         # Number of chunks to retrieve
+RETRIEVER_K     = 4         # Number of chunks to retrieve
 ```
 
 ## Troubleshooting 🔧
@@ -150,7 +154,7 @@ RETRIEVER_K     = 3         # Number of chunks to retrieve
          ▼
 ┌─────────────────────┐
 │  Retriever          │
-│  (K=3 chunks)       │
+│  (K=4 chunks)       │
 └────────┬────────────┘
          │
          ▼
@@ -161,7 +165,7 @@ RETRIEVER_K     = 3         # Number of chunks to retrieve
          ▼
 ┌─────────────────────┐
 │  Groq LLM           │
-│  (Llama 3.3 70B)    │
+│  (GPT-OSS 120B)     │
 └────────┬────────────┘
          │
          ▼

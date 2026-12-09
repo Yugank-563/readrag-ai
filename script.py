@@ -43,7 +43,7 @@ retriever = vector_store.as_retriever(search_type="similarity", search_kwargs={"
 # print(retriever.invoke("What is this document about?"))
 
 # Augmentation
-llm = ChatGroq(model="llama-3.3-70b-versatile")
+llm = ChatGroq(model="openai/gpt-oss-120b")
 
 prompt  = PromptTemplate(
     template="Your are a helpful assistant. Answer the question based on the following context only. If the context is insufficient , just say you don't know.:\n\nContext: {context}\n\nQuestion: {question}",\
