@@ -93,11 +93,6 @@ st.markdown("""
     section[data-testid="stSidebar"] .stMarkdown {
         color: #e0e0e0;
     }
-    /* Input fields */
-    .stTextInput>div>div>input {
-        background-color: #2d2d2d;
-        color: #e0e0e0;
-    }
     /* Info boxes */
     .stAlert {
         background-color: #2d2d2d;

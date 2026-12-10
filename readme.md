@@ -1,5 +1,7 @@
 # ReadRAG — AI Chatbot 📚
 
+**Live Demo:** [https://readrag-ai.streamlit.app/](https://readrag-ai.streamlit.app/)
+
 A Streamlit-based conversational chatbot that uses Retrieval-Augmented Generation (RAG) to answer questions from your uploaded PDF documents.
 
 ## Features ✨
@@ -28,7 +30,6 @@ A Streamlit-based conversational chatbot that uses Retrieval-Augmented Generatio
 ├── app.py              # Streamlit frontend
 ├── rag_backend.py      # LangChain RAG pipeline
 ├── requirements.txt    # Python dependencies
-├── script.py           # Standalone RAG test script
 ├── .env                # Environment variables (create this)
 └── readme.md           # This file
 ```
